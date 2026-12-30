@@ -12,7 +12,7 @@ const Footer: React.FC = () => {
           <div className="col-span-1 md:col-span-2">
             <div className="flex items-center mb-4">
               <img 
-                src={`${process.env.PUBLIC_URL}/homepage/javice-logo-tp.png`} 
+                src={`${process.env.PUBLIC_URL}/javice-logo-tp.png`}
                 alt="JAVICE 로고" 
                 className="w-10 h-10 object-contain filter drop-shadow-lg"
               />
@@ -34,8 +34,8 @@ const Footer: React.FC = () => {
             <ul className="space-y-2">
 
               <li>
-                <Link to="/members" className="text-gray-300 hover:text-white transition-colors duration-200">
-                  멤버
+                <Link to="/activities" className="text-gray-300 hover:text-white transition-colors duration-200">
+                  최근 활동
                 </Link>
               </li>
               <li>
@@ -44,8 +44,8 @@ const Footer: React.FC = () => {
                 </Link>
               </li>
               <li>
-                <Link to="/activity-gallery" className="text-gray-300 hover:text-white transition-colors duration-200">
-                  활동 갤러리
+                <Link to="/awards" className="text-gray-300 hover:text-white transition-colors duration-200">
+                  수상 내역
                 </Link>
               </li>
             </ul>

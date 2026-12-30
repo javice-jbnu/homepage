@@ -1,41 +1,23 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { noticeApi } from '../services/api';
-import { Notice } from '../types';
+import { RecentActivities } from './Activities';
+import { awardCount } from '../data/awards';
 
 const Home: React.FC = () => {
-  const [notices, setNotices] = useState<Notice[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const fetchNotices = async () => {
-      try {
-        const pinnedNotices = await noticeApi.getPinnedNotices();
-        setNotices(pinnedNotices.slice(0, 3)); // 최대 3개만 표시
-      } catch (error) {
-        console.error('공지사항 로딩 실패:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchNotices();
-  }, []);
-
   return (
     <div className="min-h-screen">
       {/* 히어로 섹션 */}
-      <section className="relative bg-gradient-to-br from-black via-gray-900 to-gray-800 text-white py-20 overflow-hidden">
+      <section className="relative bg-gradient-to-br from-black via-gray-900 to-gray-800 text-white py-10 sm:py-12 overflow-hidden">
         <div className="absolute inset-0 bg-black opacity-50"></div>
         <div className="relative z-10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center">
               {/* 메인 로고 */}
-              <div className="mb-8">
+              <div>
                 <img 
-                  src={`${process.env.PUBLIC_URL}/homepage/javice-logo-tp.png`} 
+                  src={`${process.env.PUBLIC_URL}/javice-logo-tp.png`}
                   alt="JAVICE 로고" 
-                  className="w-48 h-48 md:w-64 md:h-64 lg:w-72 lg:h-72 mx-auto object-contain filter drop-shadow-2xl"
+                  className="w-44 h-44 md:w-56 md:h-56 mx-auto object-contain filter drop-shadow-2xl"
                 />
               </div>
               
@@ -44,6 +26,8 @@ const Home: React.FC = () => {
           </div>
         </div>
       </section>
+
+      <RecentActivities />
 
       {/* 동아리 개요 */}
       <section className="py-16 bg-gradient-to-br from-gray-800 to-gray-900">
@@ -64,7 +48,7 @@ const Home: React.FC = () => {
                 </p>
                 <p>
                   &nbsp;&nbsp;2023년 8월 창설된 이후, 단순한 웹 개발을 넘어서 세상을 바꿀 수 있는 무언가를 만들고자 하는 
-                  열정적인 멤버들과 함께 성장해왔습니다.
+                  열정적인 부원들과 함께 성장해왔습니다.
                 </p>
               </div>
             </div>
@@ -75,8 +59,8 @@ const Home: React.FC = () => {
                 <div className="text-gray-300">창설</div>
               </div>
               <div className="bg-gradient-to-br from-gray-700 to-gray-800 p-6 rounded-lg text-center border border-gray-600">
-                <div className="text-3xl font-bold text-white mb-2">20+</div>
-                <div className="text-gray-300">현재 멤버</div>
+                <div className="text-3xl font-bold text-white mb-2">{awardCount}건</div>
+                <div className="text-gray-300">수상·입상</div>
               </div>
             </div>
           </div>
@@ -128,7 +112,7 @@ const Home: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-white mb-4">이런 활동을 합니다</h2>
-            <p className="text-gray-300">우리 동아리의 핵심 가치를 소개합니다</p>
+            <p className="text-gray-300">웹 개발을 함께 배우고, 팀을 꾸려 서비스를 만듭니다.</p>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -139,19 +123,14 @@ const Home: React.FC = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
                 </svg>
               </div>
-              <h3 className="text-xl font-semibold text-white mb-4 text-center">지속적인 성장</h3>
-              <p className="text-gray-300 mb-6 text-center">
-                공모전 참여를 적극적으로 독려하여 개개인의 발전을 도모합니다.
-              </p>
+              <h3 className="text-xl font-semibold text-white mb-4 text-center">웹 개발 스터디</h3>
+              <p className="text-gray-300 mb-6 leading-relaxed">조별로 실습 코드를 공유하고 노션에 학습 과정을 기록했습니다.</p>
               <div className="space-y-2 text-sm text-gray-300">
-                <p>• 각종 프로그래밍 대회 다수 입상</p>
-                <p>• 해커톤 참여 및 수상</p>
-                <p>• 동아리 연합 해커톤 개최</p>
-                <p>• SW 사업단 창업 동아리 지원 프로그램 참여</p>
-                <p>• SW 사업단 전공 동아리 지원 프로그램 참여</p>
-                <p>• 데이터혁신공유대학 동아리 지원 프로그램 참여</p>
-                <p>• 오픈소스 관련 활동 참여</p>
-                <p>• 창업 아이디어 경진대회 참여</p>
+                <p>HTML·CSS로 반응형 페이지 만들기</p>
+                <p>JavaScript로 사용자 입력 처리하기</p>
+                <p>Node.js·Express로 서버 만들기</p>
+                <p>MongoDB에 데이터 저장하기</p>
+                <p>화면과 서버를 연결해 웹 앱 완성하기</p>
               </div>
             </div>
             
@@ -162,14 +141,13 @@ const Home: React.FC = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2-2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
               </div>
-              <h3 className="text-xl font-semibold text-white mb-4 text-center">가치 창출</h3>
-              <p className="text-gray-300 mb-6 text-center">
-                아웃소싱 Outsourcing을 통해 효과적이고 실질적인 기술 습득과 지속적인 성취감을 지향합니다.
-              </p>
+              <h3 className="text-xl font-semibold text-white mb-4 text-center">부원 프로젝트</h3>
+              <p className="text-gray-300 mb-6 leading-relaxed">부원들이 동아리 운영과 학습에 필요한 서비스를 직접 기획하고 개발했습니다.</p>
               <div className="space-y-2 text-sm text-gray-300">
-                <p>• 연세대학교 금융공학연구실 LPPL 프로그램 외주 제작</p>
-                <p>• 유기적인 스터디 구성을 통한 상호 보완 시스템</p>
-                <p>(추가 예정)</p>
+                <p>동아리 일정·출석 관리 웹 앱</p>
+                <p>포모도로 학습 앱 이음</p>
+                <p>소모임 운영 웹 앱</p>
+                <p><Link className="text-blue-300 underline" to="/projects">프로젝트 전체 보기 →</Link></p>
               </div>
             </div>
             
@@ -180,15 +158,32 @@ const Home: React.FC = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
                 </svg>
               </div>
-              <h3 className="text-xl font-semibold text-white mb-4 text-center">네트워크 형성</h3>
-              <p className="text-gray-300 mb-6 text-center">
-                적당한 친목활동을 통하여 동아리 전체의 발전을 도모합니다.
-              </p>
+              <h3 className="text-xl font-semibold text-white mb-4 text-center">특강과 교류</h3>
+              <p className="text-gray-300 mb-6 leading-relaxed">SW 전공동아리 지원사업으로 외부 강사 특강을 열고 팀별 회의를 진행했습니다.</p>
               <div className="space-y-2 text-sm text-gray-300">
-                <p>• 동아리 MT 및 단체 회식</p>
-                <p>• 정기적인 E-sport 관람</p>
-                <p>• 주기적인 봉사활동 참여</p>
+                <p>자비스 웹 개발 특강 3회</p>
+                <p>채찍PT AI 특강 3회</p>
+                <p>현업 선배 취업 특강</p>
+                <p>현업 선배 3인과 함께한 JAVICE ON AIR</p>
+                <p>전주솔내고 학생 대상 파이썬 특강</p>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-12 bg-gray-900 text-white">
+        <div className="max-w-5xl mx-auto px-6" style={{ wordBreak: 'keep-all' }}>
+          <h2 className="text-3xl font-bold mb-8">수상과 창업</h2>
+          <div className="grid md:grid-cols-2 gap-8">
+            <div>
+              <h3 className="text-xl font-semibold mb-3">부원 개인·팀 수상 {awardCount}건</h3>
+              <p className="text-gray-300 leading-relaxed">SW 캡스톤 최우수상, 대한민국 SW융합 해커톤 우수상, 컴퓨터인공지능학부 작품경진대회 금상 등을 받았습니다.</p>
+              <Link className="inline-block mt-4 text-blue-300 underline" to="/awards">전체 수상 내역 보기 →</Link>
+            </div>
+            <div>
+              <h3 className="text-xl font-semibold mb-3">창업 1건</h3>
+              <p className="text-gray-300">자비스 전임 회장이 소프트웨어 기업을 창업했습니다.</p>
             </div>
           </div>
         </div>
@@ -201,12 +196,12 @@ const Home: React.FC = () => {
           <p className="text-xl text-gray-300 mb-8">
             JAVICE와 함께 웹개발의 새로운 세계를 경험해보세요
           </p>
-          <div className="space-x-4">
+          <div className="flex flex-wrap gap-4 justify-center">
             <Link
-              to="/members"
+              to="/projects"
               className="inline-block bg-gradient-to-r from-white to-gray-200 text-black px-8 py-3 rounded-lg font-semibold hover:from-gray-200 hover:to-gray-300 transition-all duration-200 shadow-lg"
             >
-              멤버 보기
+              프로젝트 보기
             </Link>
             <a
               href="https://instagram.com/javice_jbnu"
@@ -220,25 +215,6 @@ const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* 최신 공지사항 */}
-      <section className="py-16 bg-gradient-to-br from-gray-900 to-black">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-white mb-4">최신 소식</h2>
-            <p className="text-gray-300">JAVICE의 최근 활동과 소식을 확인하세요</p>
-          </div>
-          
-          <div className="text-center py-20">
-            <div className="w-24 h-24 bg-gray-700 rounded-full flex items-center justify-center mx-auto mb-4">
-              <svg className="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-              </svg>
-            </div>
-            <h3 className="text-lg font-semibold text-white mb-2">아직 준비중입니다</h3>
-            <p className="text-gray-300">공지사항 서비스를 준비 중입니다. 조금만 기다려주세요!</p>
-          </div>
-        </div>
-      </section>
     </div>
   );
 };

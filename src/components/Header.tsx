@@ -7,9 +7,8 @@ const Header: React.FC = () => {
 
   const navigation = [
     { name: '홈', path: '/' },
-
-    { name: '멤버', path: '/members' },
-    { name: '활동 갤러리', path: '/activity-gallery' },
+    { name: '최근 활동', path: '/activities' },
+    { name: '수상 내역', path: '/awards' },
     { name: '동아리방', path: '/clubroom' },
     { name: '프로젝트', path: '/projects' },
     { name: '연락처', path: '/contact' },
@@ -28,7 +27,7 @@ const Header: React.FC = () => {
             <Link to="/" className="flex items-center">
               {/* JAVICE 공식 로고 */}
               <img 
-                src={`${process.env.PUBLIC_URL}/homepage/javice-logo-tp.png`} 
+                src={`${process.env.PUBLIC_URL}/javice-logo-tp.png`}
                 alt="JAVICE 로고" 
                 className="w-10 h-10 object-contain filter drop-shadow-lg"
               />
@@ -40,12 +39,13 @@ const Header: React.FC = () => {
           </div>
 
           {/* 데스크톱 네비게이션 */}
-          <nav className="hidden md:flex space-x-8">
+          <nav className="hidden md:flex md:space-x-1 lg:space-x-6">
             {navigation.map((item) => (
               <Link
                 key={item.name}
                 to={item.path}
-                className={`px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 ${
+                aria-current={isActivePath(item.path) ? 'page' : undefined}
+                className={`px-2 lg:px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 ${
                   isActivePath(item.path)
                     ? 'text-white bg-gradient-to-r from-gray-700 to-gray-800'
                     : 'text-gray-300 hover:text-white hover:bg-gray-800'
@@ -60,6 +60,7 @@ const Header: React.FC = () => {
           <div className="md:hidden">
                           <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
+                aria-expanded={isMenuOpen}
                 aria-label="모바일 메뉴 토글"
                 className="text-gray-300 hover:text-white hover:bg-gray-800 p-2 rounded-md transition-colors duration-200"
               >
@@ -82,7 +83,8 @@ const Header: React.FC = () => {
                 <Link
                   key={item.name}
                   to={item.path}
-                  className={`block px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 ${
+                  aria-current={isActivePath(item.path) ? 'page' : undefined}
+                  className={`block px-2 lg:px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 ${
                     isActivePath(item.path)
                       ? 'text-white bg-gradient-to-r from-gray-700 to-gray-800'
                       : 'text-gray-300 hover:text-white hover:bg-gray-800'
